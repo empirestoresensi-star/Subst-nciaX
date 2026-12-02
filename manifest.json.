@@ -1,27 +1,11 @@
-
 {
-  "id": "./",
-  "name": "SubstânciaX",
-  "short_name": "SubstânciaX",
-  "description": "Aplicativo SubstânciaX",
-  "start_url": "./",
-  "scope": "./",
+  "background_color": "#ffffff",
+  "dir": "ltr",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#17100D",
-  "theme_color": "#8B3F16",
-  "icons": [
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ]
+  "nome": "empirestoresensi-star.github",
+  "orientação": "qualquer",
+  "escopo": "/",
+  "nome_curto": "empirestoresensi-star.github",
+  "start_url": "/",
+  "theme_color": "#101010"
 }
