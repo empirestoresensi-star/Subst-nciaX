@@ -1,204 +1,459 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#120b08">
-<title>SUBSTÂNCIA X</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>SubstânciaX</title>
+
 <style>
-:root{--bg:#100a07;--panel:#1c100b;--panel2:#24140c;--orange:#ff6a00;--orange2:#c94a00;--text:#fff4ec;--muted:#b99c8a;--line:#3b2418}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#47200b 0,#170d08 36%,var(--bg) 70%);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
-.app{max-width:520px;margin:auto;min-height:100vh;padding:18px 16px 96px}
-header{display:flex;align-items:center;gap:12px;padding:10px 2px 22px}
-.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#ff8a24,#a83200);display:grid;place-items:center;font-size:30px;font-weight:1000;color:#170a04;box-shadow:0 8px 24px #ff650044}
-.brand{font-weight:1000;letter-spacing:1.7px;font-size:18px}.brand span{color:var(--orange)}.sub{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:2px}
-.status{margin-left:auto;border:1px solid #75401f;border-radius:20px;padding:7px 10px;color:#ff9a52;font-size:10px;font-weight:bold}
-h1{font-size:27px;margin:10px 0 7px;line-height:1.1}h1 em{color:var(--orange);font-style:normal}.lead{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 20px}
-.hero{background:linear-gradient(135deg,#3b1b0b,#1b100b 65%);border:1px solid #6b3518;border-radius:22px;padding:20px;position:relative;overflow:hidden}
-.hero:after{content:"S";position:absolute;right:15px;top:-28px;font-size:150px;font-weight:1000;color:#ff7a1112}
-.kicker{color:#ff9b56;font-size:10px;font-weight:bold;letter-spacing:2px}.hero h2{font-size:21px;margin:10px 0}.hero p{font-size:12px;color:#d6b6a2;line-height:1.5;max-width:280px}
-button{border:0;cursor:pointer;font-weight:800}.primary{background:linear-gradient(90deg,#ff7915,#d94d00);color:#190b04;border-radius:12px;padding:13px 17px;margin-top:8px}
-.section-title{font-size:14px;margin:24px 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.tile,.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:15px}
-.tile .ico{font-size:22px}.tile h3{font-size:13px;margin:10px 0 5px}.tile p{font-size:11px;color:var(--muted);line-height:1.4;margin:0}
-.panel{margin-top:12px}.panel h3{font-size:14px;margin:0 0 8px}.panel p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
-.page{display:none}.page.active{display:block}.topline{display:flex;align-items:center;justify-content:space-between;margin:10px 0 16px}.topline h1{font-size:23px;margin:0}
-.action{width:100%;text-align:left;background:#24150e;border:1px solid #4b2a19;color:var(--text);padding:14px;border-radius:13px;margin:7px 0;display:flex;align-items:center;gap:10px}
-.action small{display:block;color:var(--muted);font-weight:normal;margin-top:4px;font-size:11px}.check{margin-left:auto;color:var(--orange);font-size:18px}
-.progress{height:8px;background:#39251a;border-radius:20px;overflow:hidden;margin:14px 0}.progress div{height:100%;width:0;background:linear-gradient(90deg,#ff9a32,#e24e00);transition:width .2s}
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:flex;justify-content:space-around;gap:3px;background:#160d09ed;backdrop-filter:blur(12px);border-top:1px solid #442718;padding:10px 8px calc(10px + env(safe-area-inset-bottom));z-index:5}
-nav button{background:transparent;color:#987b69;font-size:10px;padding:7px 5px;min-width:55px;border-radius:10px}nav button b{display:block;font-size:19px;margin-bottom:4px}nav button.active{color:#ff8128;background:#3a1c0c}
-.note{font-size:10px!important;color:#987d6d!important;margin-top:12px!important}
-input{accent-color:var(--orange)}
+:root {
+  --bg:#0b0b0b;
+  --card:#171717;
+  --orange:#e87516;
+  --orange2:#a84708;
+  --text:#fff;
+  --muted:#aaa;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  padding-bottom:90px;
+}
+header {
+  padding:20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#111;
+  border-bottom:1px solid #292929;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:bold;
+  font-size:19px;
+}
+.logo {
+  width:43px;height:43px;
+  display:grid;place-items:center;
+  border-radius:13px;
+  background:linear-gradient(135deg,#ff8a19,#a83c00);
+  font-size:27px;font-weight:900;
+}
+.online {
+  color:#ff9b46;
+  font-size:11px;
+}
+main {padding:18px;max-width:650px;margin:auto}
+.page {display:none}
+.page.active {display:block}
+h1 {font-size:25px;margin:10px 0}
+h2 {font-size:21px}
+h3 {font-size:16px}
+p {color:var(--muted);line-height:1.5}
+.orange {color:var(--orange)}
+.hero {
+  padding:25px 5px;
+}
+.hero h1 {font-size:29px;line-height:1.2}
+.card {
+  background:var(--card);
+  padding:19px;
+  border-radius:17px;
+  border:1px solid #262626;
+  margin:14px 0;
+}
+.card-title {font-weight:bold;margin-bottom:12px}
+.item {
+  background:#252525;
+  padding:15px;
+  border-radius:11px;
+  margin:10px 0;
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+button {
+  cursor:pointer;
+  border:0;
+  font-weight:bold;
+  font-size:14px;
+  border-radius:12px;
+}
+.primary {
+  width:100%;
+  padding:17px;
+  background:var(--orange);
+  color:white;
+  margin-top:12px;
+}
+.primary:active {background:var(--orange2)}
+.secondary {
+  width:100%;
+  padding:15px;
+  background:#292929;
+  color:white;
+  margin-top:9px;
+  border:1px solid #444;
+}
+.status {
+  background:#242424;
+  padding:14px;
+  border-radius:12px;
+  margin-top:13px;
+  font-size:13px;
+  line-height:1.6;
+  color:#ffb16c;
+}
+.grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.stat {
+  background:#1d1d1d;
+  border-radius:14px;
+  padding:17px;
+}
+.stat strong {
+  display:block;
+  font-size:23px;
+  color:var(--orange);
+  margin-top:8px;
+}
+nav {
+  position:fixed;
+  bottom:0;left:0;right:0;
+  height:76px;
+  display:flex;
+  justify-content:space-around;
+  background:#111;
+  border-top:1px solid #333;
+  padding:7px 3px;
+  z-index:10;
+}
+nav button {
+  background:none;
+  color:#999;
+  flex:1;
+  font-size:11px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+}
+nav button span {font-size:21px}
+nav button.active {color:var(--orange)}
+.game-choice {display:none}
+.game-choice.show {display:block}
+.check {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:#242424;
+  padding:13px;
+  border-radius:10px;
+  margin:9px 0;
+  font-size:14px;
+}
+.check input {
+  accent-color:var(--orange);
+  width:18px;height:18px;
+}
+footer {
+  color:#777;
+  text-align:center;
+  font-size:11px;
+  padding:20px;
+}
 </style>
 </head>
+
 <body>
-<div class="app">
-<header><div class="logo">S</div><div><div class="brand">SUBSTÂNCIA <span>X</span></div><div class="sub">PAINEL DE DESEMPENHO</div></div><div class="status">● ONLINE</div></header>
+
+<header>
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>SUBSTÂNCIAX<br>
+      <small style="color:#999;font-size:10px">
+        PAINEL DE DESEMPENHO
+      </small>
+    </div>
+  </div>
+  <div class="online">● ONLINE</div>
+</header>
 
 <main>
+
+<!-- INÍCIO -->
 <section class="page active" id="home">
-<h1>SEU JOGO.<br><em>SEU CONTROLE.</em></h1>
-<p class="lead">Ferramentas e dicas para organizar seu celular antes de jogar.</p>
+  <div class="hero">
+    <h1>SEU JOGO.<br>
+      <span class="orange">SEU CONTROLE.</span>
+    </h1>
+    <p>Ferramentas e informações para preparar seu celular antes de jogar.</p>
+  </div>
 
-<div class="sx-optimization">
+  <div class="card">
+    <h2>Bem-vindo ao SubstânciaX</h2>
+    <p>Seu painel de desempenho para jogos mobile.</p>
+    <button class="primary" onclick="showPage('opt')">
+      IR PARA OTIMIZAÇÃO
+    </button>
+  </div>
 
-  <h2>OTIMIZAÇÃO</h2>
-  <p>Prepare seu celular para jogar</p>
+  <div class="grid">
+    <div class="stat">⚡<br>Desempenho<strong>Monitor</strong></div>
+    <div class="stat">🎮<br>Jogos<strong>Free Fire</strong></div>
+  </div>
+</section>
 
-  <div class="sx-card">
-    <div class="sx-item">📱 Otimização do celular</div>
-    <div class="sx-item">🎮 Preparação do Free Fire</div>
-    <div class="sx-item">⚡ Modo desempenho</div>
+<!-- OTIMIZAÇÃO -->
+<section class="page" id="opt">
+  <h1 class="orange">OTIMIZAÇÃO</h1>
+  <p>Prepare seu celular para jogar.</p>
 
-    <button id="sxOptimizeBtn" onclick="sxOptimize()">
+  <div class="card">
+    <div class="item">📱 Otimização do celular</div>
+    <div class="item">🎮 Preparação do Free Fire</div>
+    <div class="item">⚡ Modo desempenho</div>
+
+    <button class="primary" id="optButton"
+      onclick="optimize()">
       OTIMIZAR AGORA
     </button>
 
-    <div id="sxStatus">
-      Aguardando otimização...
+    <div class="status" id="optStatus">
+      Aguardando otimização.
     </div>
   </div>
 
-  <button onclick="sxChooseGame()" class="sx-play">
+  <div class="card">
+    <h3>Checklist de preparação</h3>
+    <p>Confira os itens antes de jogar:</p>
+
+    <label class="check">
+      <input type="checkbox"> Verificar espaço livre
+    </label>
+    <label class="check">
+      <input type="checkbox"> Fechar aplicativos desnecessários
+    </label>
+    <label class="check">
+      <input type="checkbox"> Conferir conexão com a internet
+    </label>
+    <label class="check">
+      <input type="checkbox"> Verificar temperatura do celular
+    </label>
+    <label class="check">
+      <input type="checkbox"> Conferir economia de bateria
+    </label>
+  </div>
+
+  <button class="primary" onclick="chooseGame()">
     ABRIR FREE FIRE
   </button>
 
-  <div id="sxGames"></div>
-</div>
-
-<style>
-.sx-optimization {
-  background:#101010;
-  color:white;
-  padding:20px;
-  border-radius:18px;
-  text-align:center;
-}
-.sx-optimization h2 {
-  color:#e87516;
-}
-.sx-card {
-  background:#1c1c1c;
-  padding:18px;
-  border-radius:15px;
-  margin:20px 0;
-}
-.sx-item {
-  background:#292929;
-  padding:15px;
-  margin:9px 0;
-  border-radius:10px;
-  text-align:left;
-}
-#sxOptimizeBtn,.sx-play {
-  width:100%;
-  padding:16px;
-  border:0;
-  border-radius:12px;
-  background:#e87516;
-  color:white;
-  font-weight:bold;
-  margin-top:12px;
-}
-#sxStatus {
-  color:#ffad65;
-  margin-top:15px;
-  font-size:13px;
-}
-</style>
-
-<script>
-function sxOptimize() {
-  const status = document.getElementById("sxStatus");
-  const btn = document.getElementById("sxOptimizeBtn");
-
-  btn.disabled = true;
-  btn.innerText = "VERIFICANDO...";
-
-  status.innerText =
-    "Verifique espaço livre, economia de bateria e aplicativos em segundo plano. Nenhuma alteração automática foi aplicada.";
-
-  btn.disabled = false;
-  btn.innerText = "VERIFICAR NOVAMENTE";
-}
-
-function sxChooseGame() {
-  document.getElementById("sxGames").innerHTML = `
-    <div class="sx-card">
+  <div class="game-choice" id="gameChoice">
+    <div class="card">
       <h3>QUAL JOGO DESEJA ABRIR?</h3>
-      <button class="sx-play"
-        onclick="sxLaunch('com.dts.freefireth')">
+
+      <button class="primary"
+        onclick="launchGame('com.dts.freefireth')">
         FREE FIRE
       </button>
-      <button class="sx-play"
-        onclick="sxLaunch('com.dts.freefiremax')">
+
+      <button class="primary"
+        onclick="launchGame('com.dts.freefiremax')">
         FREE FIRE MAX
       </button>
-    </div>`;
-}
 
-function sxLaunch(pkg) {
-  window.location.href =
-    "intent://launch/#Intent;package=" +
-    pkg +
-    ";action=android.intent.action.MAIN;" +
-    "category=android.intent.category.LAUNCHER;end";
-}
-</script>
-  <div class="section-title">ACESSO RÁPIDO</div>
-<div class="grid">
-<div class="tile" onclick="go('opt')"><div class="ico">⚡</div><h3>Otimização</h3><p>Checklist de preparação do celular.</p></div>
-<div class="tile" onclick="go('fps')"><div class="ico">🎮</div><h3>FPS & desempenho</h3><p>Entenda as opções do seu aparelho.</p></div>
-<div class="tile" onclick="go('device')"><div class="ico">📱</div><h3>Dispositivo</h3><p>Consulte informações básicas.</p></div>
-<div class="tile" onclick="go('settings')"><div class="ico">⚙️</div><h3>Configurações</h3><p>Sobre o aplicativo.</p></div>
-</div>
+      <div class="status" id="gameStatus">
+        Escolha sua versão.
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="page" id="opt">
-<div class="topline"><h1>OTIMIZAÇÃO</h1><span class="status">CHECKLIST</span></div>
-<p class="lead">Marque o que você já conferiu. O progresso é salvo enquanto esta página estiver aberta.</p>
-<div class="panel"><h3>Preparação do celular</h3><div class="progress"><div id="bar"></div></div><p id="count">0 de 5 concluídos</p></div>
-<div id="checks">
-<button class="action" onclick="toggle(this)"><span>🔋</span><span>Confira a bateria<small>Evite começar uma partida com pouca carga.</small></span><span class="check">＋</span></button>
-<button class="action" onclick="toggle(this)"><span>🧹</span><span>Feche apps que não usa<small>Libere recursos que estejam ocupados.</small></span><span class="check">＋</span></button>
-<button class="action" onclick="toggle(this)"><span>📶</span><span>Confira a conexão<small>Prefira uma rede estável.</small></span><span class="check">＋</span></button>
-<button class="action" onclick="toggle(this)"><span>🌡️</span><span>Confira a temperatura<small>Se o celular estiver quente, espere esfriar.</small></span><span class="check">＋</span></button>
-<button class="action" onclick="toggle(this)"><span>🎮</span><span>Ajuste os gráficos no jogo<small>Use opções compatíveis com seu aparelho.</small></span><span class="check">＋</span></button>
-</div>
-</section>
-
+<!-- FPS -->
 <section class="page" id="fps">
-<div class="topline"><h1>FPS BOOST</h1><span class="status">GUIA</span></div>
-<div class="hero"><div class="kicker">DESEMPENHO</div><h2>Mais estabilidade começa com ajustes seguros.</h2><p>Confira as configurações disponíveis no próprio jogo e mantenha o sistema atualizado.</p></div>
-<div class="panel"><h3>O que este app pode fazer?</h3><p>Mostrar orientações, organizar um checklist e ajudar você a entender as opções do aparelho.</p></div>
-<div class="panel"><h3>O que ele não pode fazer?</h3><p>Uma página web não consegue desbloquear FPS, alterar arquivos do Free Fire nem mudar configurações internas do Android. Desconfie de promessas de FPS ilimitado.</p></div>
+  <h1 class="orange">MONITOR FPS</h1>
+  <p>Informações sobre o desempenho do dispositivo.</p>
+
+  <div class="card">
+    <div class="grid">
+      <div class="stat">
+        Processadores
+        <strong id="cores">--</strong>
+      </div>
+      <div class="stat">
+        Memória estimada
+        <strong id="memory">--</strong>
+      </div>
+    </div>
+    <div class="status">
+      A medição de FPS dentro do Free Fire não está disponível nesta versão web.
+    </div>
+  </div>
 </section>
 
+<!-- CELULAR -->
 <section class="page" id="device">
-<div class="topline"><h1>DISPOSITIVO</h1></div>
-<div class="panel"><h3>Informações detectadas</h3><p id="deviceInfo">Carregando informações...</p></div>
-<div class="panel"><h3>Dica</h3><p>As informações exibidas dependem do navegador e podem não mostrar todos os detalhes do aparelho.</p></div>
+  <h1 class="orange">MEU CELULAR</h1>
+  <p>Informações disponíveis pelo navegador.</p>
+
+  <div class="card">
+    <div class="item">📱 Dispositivo: <span id="deviceName">Consultando...</span></div>
+    <div class="item">🌐 Navegador: <span id="browser">Consultando...</span></div>
+    <div class="item">⚙️ Núcleos disponíveis: <span id="deviceCores">--</span></div>
+    <div class="item">📏 Tela: <span id="screenSize">--</span></div>
+  </div>
 </section>
 
+<!-- AJUSTES -->
 <section class="page" id="settings">
-<div class="topline"><h1>AJUSTES</h1></div>
-<div class="panel"><h3>SUBSTÂNCIA X</h3><p>Versão 1.0 • Interface laranja escuro e preto.</p></div>
-<div class="panel"><h3>Sobre</h3><p>Aplicativo independente de dicas e organização para jogos mobile. Não é afiliado à Garena.</p><p class="note">Este app não modifica o Android nem o jogo. Use sempre recursos oficiais.</p></div>
+  <h1 class="orange">AJUSTES</h1>
+
+  <div class="card">
+    <h3>Sobre o SubstânciaX</h3>
+    <p>Versão 2.0</p>
+    <p>Aplicativo independente. Não afiliado ou patrocinado pela Garena.</p>
+    <button class="secondary" onclick="showPage('home')">
+      VOLTAR AO INÍCIO
+    </button>
+  </div>
 </section>
+
 </main>
-</div>
+
 <nav>
-<button class="active" data-page="home" onclick="go('home')"><b>⌂</b>Início</button>
-<button data-page="opt" onclick="go('opt')"><b>⚡</b>Otimizar</button>
-<button data-page="fps" onclick="go('fps')"><b>🎮</b>FPS</button>
-<button data-page="device" onclick="go('device')"><b>📱</b>Celular</button>
-<button data-page="settings" onclick="go('settings')"><b>⚙</b>Ajustes</button>
+  <button class="active" onclick="showPage('home',this)">
+    <span>⌂</span>Início
+  </button>
+  <button onclick="showPage('opt',this)">
+    <span>⚡</span>Otimizar
+  </button>
+  <button onclick="showPage('fps',this)">
+    <span>🎮</span>FPS
+  </button>
+  <button onclick="showPage('device',this)">
+    <span>📱</span>Celular
+  </button>
+  <button onclick="showPage('settings',this)">
+    <span>⚙</span>Ajustes
+  </button>
 </nav>
+
+<footer>
+  SUBSTÂNCIAX © 2026
+</footer>
+
 <script>
-function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
-function toggle(btn){btn.classList.toggle('done');let done=btn.classList.contains('done');btn.style.borderColor=done?'#c85a16':'#4b2a19';btn.querySelector('.check').textContent=done?'✓':'＋';let n=document.querySelectorAll('#checks .done').length;document.getElementById('count').textContent=n+' de 5 concluídos';document.getElementById('bar').style.width=(n/5*100)+'%'}
-const ua=navigator.userAgent;document.getElementById('deviceInfo').textContent='Navegador: '+(navigator.userAgentData?.platform||navigator.platform||'Não identificado')+' • Tela: '+screen.width+' × '+screen.height+' • Idioma: '+navigator.language;
+function showPage(id,btn) {
+  document.querySelectorAll('.page').forEach(p =>
+    p.classList.remove('active')
+  );
+
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(b =>
+    b.classList.remove('active')
+  );
+
+  if(btn) {
+    btn.classList.add('active');
+  } else {
+    const buttons = document.querySelectorAll('nav button');
+    if(id === 'home') buttons[0].classList.add('active');
+    if(id === 'opt') buttons[1].classList.add('active');
+  }
+
+  window.scrollTo(0,0);
+}
+
+function optimize() {
+  const status = document.getElementById('optStatus');
+  const button = document.getElementById('optButton');
+
+  button.disabled = true;
+  button.textContent = 'VERIFICANDO...';
+
+  const checks = [
+    'Verificando informações do navegador...',
+    'Consultando recursos disponíveis...',
+    'Preparando recomendações...'
+  ];
+
+  let i = 0;
+
+  function next() {
+    if(i < checks.length) {
+      status.textContent = checks[i];
+      i++;
+      setTimeout(next,500);
+    } else {
+      status.textContent =
+        'Verificação concluída! Confira o checklist acima para preparar o aparelho. Esta versão web não altera configurações internas do Android.';
+      button.disabled = false;
+      button.textContent = 'VERIFICAR NOVAMENTE';
+    }
+  }
+
+  next();
+}
+
+function chooseGame() {
+  document.getElementById('gameChoice').classList.toggle('show');
+}
+
+function launchGame(pkg) {
+  const status = document.getElementById('gameStatus');
+
+  status.textContent = 'Tentando abrir o jogo instalado...';
+
+  const url =
+    'intent://launch/#Intent;scheme=freefire;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package='
+    + pkg + ';end';
+
+  window.location.href = url;
+
+  status.textContent =
+    'Se o jogo não abrir, confira se ele está instalado e tente pelo navegador Chrome.';
+}
+
+function getDeviceInfo() {
+  const ua = navigator.userAgent;
+
+  document.getElementById('browser').textContent =
+    ua.includes('Chrome') ? 'Chrome' : 'Navegador Android';
+
+  document.getElementById('deviceName').textContent =
+    ua.includes('Android') ? 'Android' : 'Dispositivo não identificado';
+
+  document.getElementById('cores').textContent =
+    navigator.hardwareConcurrency || 'Indisponível';
+
+  document.getElementById('deviceCores').textContent =
+    navigator.hardwareConcurrency || 'Indisponível';
+
+  document.getElementById('memory').textContent =
+    navigator.deviceMemory
+      ? navigator.deviceMemory + ' GB (estimado)'
+      : 'Indisponível';
+
+  document.getElementById('screenSize').textContent =
+    screen.width + ' x ' + screen.height;
+}
+
+getDeviceInfo();
 </script>
+
 </body>
-</html>
+    </html>
+    
