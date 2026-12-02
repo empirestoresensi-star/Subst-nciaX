@@ -3,161 +3,135 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101010">
 <title>SubstânciaX</title>
 
 <style>
 :root {
   --bg:#0b0b0b;
-  --card:#171717;
+  --card:#191919;
   --orange:#e87516;
-  --orange2:#a84708;
-  --text:#fff;
-  --muted:#aaa;
+  --white:#fff;
+  --gray:#aaa;
 }
 * {box-sizing:border-box}
 body {
   margin:0;
   background:var(--bg);
-  color:var(--text);
+  color:var(--white);
   font-family:Arial,sans-serif;
   padding-bottom:90px;
 }
 header {
-  padding:20px;
   display:flex;
   align-items:center;
   justify-content:space-between;
+  padding:16px 20px;
   background:#111;
   border-bottom:1px solid #292929;
 }
 .brand {
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:11px;
   font-weight:bold;
-  font-size:19px;
 }
 .logo {
   width:43px;height:43px;
   display:grid;place-items:center;
-  border-radius:13px;
-  background:linear-gradient(135deg,#ff8a19,#a83c00);
-  font-size:27px;font-weight:900;
+  background:linear-gradient(135deg,#ff941e,#a84400);
+  border-radius:12px;
+  font-size:27px;
 }
-.online {
-  color:#ff9b46;
-  font-size:11px;
-}
-main {padding:18px;max-width:650px;margin:auto}
+.online {color:#ff982e;font-size:11px}
+main {padding:20px;max-width:650px;margin:auto}
 .page {display:none}
 .page.active {display:block}
-h1 {font-size:25px;margin:10px 0}
-h2 {font-size:21px}
-h3 {font-size:16px}
-p {color:var(--muted);line-height:1.5}
+h1 {font-size:25px}
+h2 {font-size:20px}
+p {color:var(--gray);line-height:1.5}
 .orange {color:var(--orange)}
-.hero {
-  padding:25px 5px;
-}
-.hero h1 {font-size:29px;line-height:1.2}
 .card {
   background:var(--card);
-  padding:19px;
+  padding:18px;
   border-radius:17px;
-  border:1px solid #262626;
+  border:1px solid #292929;
   margin:14px 0;
-}
-.card-title {font-weight:bold;margin-bottom:12px}
-.item {
-  background:#252525;
-  padding:15px;
-  border-radius:11px;
-  margin:10px 0;
-  display:flex;
-  gap:10px;
-  align-items:center;
-}
-button {
-  cursor:pointer;
-  border:0;
-  font-weight:bold;
-  font-size:14px;
-  border-radius:12px;
-}
-.primary {
-  width:100%;
-  padding:17px;
-  background:var(--orange);
-  color:white;
-  margin-top:12px;
-}
-.primary:active {background:var(--orange2)}
-.secondary {
-  width:100%;
-  padding:15px;
-  background:#292929;
-  color:white;
-  margin-top:9px;
-  border:1px solid #444;
-}
-.status {
-  background:#242424;
-  padding:14px;
-  border-radius:12px;
-  margin-top:13px;
-  font-size:13px;
-  line-height:1.6;
-  color:#ffb16c;
 }
 .grid {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:12px;
 }
+.home-card {
+  background:#1c1c1c;
+  padding:19px;
+  border-radius:16px;
+  min-height:145px;
+  cursor:pointer;
+}
+.home-card .emoji {font-size:21px}
+.home-card strong {
+  display:block;
+  color:var(--orange);
+  font-size:20px;
+  margin-top:9px;
+}
+.home-card p {font-size:14px}
+button {
+  border:0;
+  border-radius:12px;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:14px;
+}
+.primary {
+  width:100%;
+  background:var(--orange);
+  color:white;
+  padding:16px;
+  margin-top:12px;
+}
+.secondary {
+  width:100%;
+  background:#292929;
+  color:white;
+  padding:15px;
+  margin-top:10px;
+  border:1px solid #444;
+}
+.item {
+  background:#252525;
+  padding:15px;
+  border-radius:11px;
+  margin:10px 0;
+}
+.status {
+  background:#252525;
+  color:#ffb16c;
+  padding:13px;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.5;
+  margin-top:12px;
+}
 .stat {
-  background:#1d1d1d;
-  border-radius:14px;
+  background:#202020;
   padding:17px;
+  border-radius:13px;
 }
 .stat strong {
   display:block;
-  font-size:23px;
   color:var(--orange);
+  font-size:22px;
   margin-top:8px;
 }
-nav {
-  position:fixed;
-  bottom:0;left:0;right:0;
-  height:76px;
-  display:flex;
-  justify-content:space-around;
-  background:#111;
-  border-top:1px solid #333;
-  padding:7px 3px;
-  z-index:10;
-}
-nav button {
-  background:none;
-  color:#999;
-  flex:1;
-  font-size:11px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:5px;
-}
-nav button span {font-size:21px}
-nav button.active {color:var(--orange)}
-.game-choice {display:none}
-.game-choice.show {display:block}
 .check {
   display:flex;
-  align-items:center;
   gap:10px;
-  background:#242424;
+  align-items:center;
+  background:#252525;
   padding:13px;
   border-radius:10px;
   margin:9px 0;
@@ -167,9 +141,33 @@ nav button.active {color:var(--orange)}
   accent-color:var(--orange);
   width:18px;height:18px;
 }
+.game-choice {display:none}
+.game-choice.show {display:block}
+nav {
+  position:fixed;
+  bottom:0;left:0;right:0;
+  height:76px;
+  display:flex;
+  background:#111;
+  border-top:1px solid #333;
+  z-index:10;
+}
+nav button {
+  flex:1;
+  background:none;
+  color:#999;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  font-size:11px;
+}
+nav button span {font-size:21px}
+nav button.active {color:var(--orange)}
 footer {
-  color:#777;
   text-align:center;
+  color:#666;
   font-size:11px;
   padding:20px;
 }
@@ -181,10 +179,11 @@ footer {
 <header>
   <div class="brand">
     <div class="logo">S</div>
-    <div>SUBSTÂNCIAX<br>
-      <small style="color:#999;font-size:10px">
+    <div>
+      SUBSTÂNCIAX
+      <div style="font-size:10px;color:#999;font-weight:normal">
         PAINEL DE DESEMPENHO
-      </small>
+      </div>
     </div>
   </div>
   <div class="online">● ONLINE</div>
@@ -192,47 +191,38 @@ footer {
 
 <main>
 
-<!-- INÍCIO -->
+<!-- INÍCIO: SEM REPETIÇÕES -->
+<section class="page active" id="home">
 
-<section 
-
-  <div class="hero">
-    <h1>DOMINE SEU JOGO.<br>
-      <span class="orange">ELEVE SEU DESEMPENHO.</span>
-    </h1>
-    <p>Bem-vindo ao SubstânciaX. Sua central gamer.</p>
-  </div>
-
-  <div class="card">
-    <h2>🔥 SUBSTÂNCIAX PERFORMANCE</h2>
-    <p>Prepare seu dispositivo e tenha suas ferramentas gamer em um só lugar.</p>
-    <button class="primary" onclick="showPage('opt')">
-      ACESSAR OTIMIZAÇÃO
-    </button>
-  </div>
-
-  <h3>CENTRAL DO JOGADOR</h3>
+  <h1>PAINEL <span class="orange">GAMER.</span></h1>
+  <p>Bem-vindo ao SubstânciaX. Sua central de desempenho.</p>
 
   <div class="grid">
-    <div class="stat" onclick="showPage('opt')">
-      ⚡<br><strong>Otimização</strong>
+
+    <div class="home-card" onclick="showPage('opt')">
+      <span class="emoji">⚡</span>
+      <strong>Otimização</strong>
       <p>Preparação do aparelho</p>
     </div>
 
-    <div class="stat" onclick="showPage('opt')">
-      🎮<br><strong>Free Fire</strong>
+    <div class="home-card" onclick="showPage('opt')">
+      <span class="emoji">🎮</span>
+      <strong>Free Fire</strong>
       <p>Central de jogos</p>
     </div>
 
-    <div class="stat" onclick="showPage('fps')">
-      📊<br><strong>Monitor</strong>
+    <div class="home-card" onclick="showPage('fps')">
+      <span class="emoji">📊</span>
+      <strong>Monitor</strong>
       <p>Desempenho</p>
     </div>
 
-    <div class="stat" onclick="showPage('device')">
-      📱<br><strong>Dispositivo</strong>
+    <div class="home-card" onclick="showPage('device')">
+      <span class="emoji">📱</span>
+      <strong>Dispositivo</strong>
       <p>Informações do celular</p>
     </div>
+
   </div>
 
   <div class="card">
@@ -241,30 +231,10 @@ footer {
   </div>
 
 </section>
-  
-  <div class="hero">
-    <h1>SEU JOGO.<br>
-      <span class="orange">SEU CONTROLE.</span>
-    </h1>
-    <p>Ferramentas e informações para preparar seu celular antes de jogar.</p>
-  </div>
-
-  <div class="card">
-    <h2>Bem-vindo ao SubstânciaX</h2>
-    <p>Seu painel de desempenho para jogos mobile.</p>
-    <button class="primary" onclick="showPage('opt')">
-      IR PARA OTIMIZAÇÃO
-    </button>
-  </div>
-
-  <div class="grid">
-    <div class="stat">⚡<br>Desempenho<strong>Monitor</strong></div>
-    <div class="stat">🎮<br>Jogos<strong>Free Fire</strong></div>
-  </div>
-</section>
 
 <!-- OTIMIZAÇÃO -->
 <section class="page" id="opt">
+
   <h1 class="orange">OTIMIZAÇÃO</h1>
   <p>Prepare seu celular para jogar.</p>
 
@@ -279,28 +249,27 @@ footer {
     </button>
 
     <div class="status" id="optStatus">
-      Aguardando otimização.
+      Aguardando preparação.
     </div>
   </div>
 
   <div class="card">
-    <h3>Checklist de preparação</h3>
-    <p>Confira os itens antes de jogar:</p>
+    <h3>CHECKLIST DE PREPARAÇÃO</h3>
 
     <label class="check">
-      <input type="checkbox"> Verificar espaço livre
+      <input type="checkbox"> Conferir espaço livre
     </label>
     <label class="check">
       <input type="checkbox"> Fechar aplicativos desnecessários
     </label>
     <label class="check">
-      <input type="checkbox"> Conferir conexão com a internet
+      <input type="checkbox"> Conferir conexão
     </label>
     <label class="check">
-      <input type="checkbox"> Verificar temperatura do celular
+      <input type="checkbox"> Verificar temperatura
     </label>
     <label class="check">
-      <input type="checkbox"> Conferir economia de bateria
+      <input type="checkbox"> Conferir bateria
     </label>
   </div>
 
@@ -327,58 +296,64 @@ footer {
       </div>
     </div>
   </div>
+
 </section>
 
 <!-- FPS -->
 <section class="page" id="fps">
-  <h1 class="orange">MONITOR FPS</h1>
-  <p>Informações sobre o desempenho do dispositivo.</p>
 
-  <div class="card">
-    <div class="grid">
-      <div class="stat">
-        Processadores
-        <strong id="cores">--</strong>
-      </div>
-      <div class="stat">
-        Memória estimada
-        <strong id="memory">--</strong>
-      </div>
+  <h1 class="orange">MONITOR FPS</h1>
+  <p>Informações de desempenho disponíveis.</p>
+
+  <div class="grid">
+    <div class="stat">
+      Núcleos disponíveis
+      <strong id="cores">--</strong>
     </div>
-    <div class="status">
-      A medição de FPS dentro do Free Fire não está disponível nesta versão web.
+    <div class="stat">
+      Memória estimada
+      <strong id="memory">--</strong>
     </div>
   </div>
+
+  <div class="card">
+    <h3>MONITORAMENTO</h3>
+    <p>Esta versão web não consegue medir o FPS diretamente dentro do Free Fire.</p>
+  </div>
+
 </section>
 
 <!-- CELULAR -->
 <section class="page" id="device">
+
   <h1 class="orange">MEU CELULAR</h1>
-  <p>Informações disponíveis pelo navegador.</p>
+  <p>Informações do dispositivo.</p>
 
   <div class="card">
-    <div class="item">📱 Dispositivo: <span id="deviceName">Consultando...</span></div>
-    <div class="item">🌐 Navegador: <span id="browser">Consultando...</span></div>
-    <div class="item">⚙️ Núcleos disponíveis: <span id="deviceCores">--</span></div>
+    <div class="item">📱 Sistema: <span id="system">--</span></div>
+    <div class="item">🌐 Navegador: <span id="browser">--</span></div>
+    <div class="item">⚙️ Núcleos: <span id="deviceCores">--</span></div>
     <div class="item">📏 Tela: <span id="screenSize">--</span></div>
   </div>
+
 </section>
 
 <!-- AJUSTES -->
 <section class="page" id="settings">
+
   <h1 class="orange">AJUSTES</h1>
 
   <div class="card">
-    <h3>Sobre o SubstânciaX</h3>
-    <p>Versão 2.0</p>
-    <p>Aplicativo independente. Não afiliado ou patrocinado pela Garena.</p>
-    <button class="secondary" onclick="showPage('home')">
-      VOLTAR AO INÍCIO
-    </button>
+    <h3>SOBRE O APLICATIVO</h3>
+    <p>SubstânciaX versão 2.1</p>
+    <p>Aplicativo independente, não afiliado ou patrocinado pela Garena.</p>
   </div>
+
 </section>
 
 </main>
+
+<footer>SUBSTÂNCIAX © 2026</footer>
 
 <nav>
   <button class="active" onclick="showPage('home',this)">
@@ -398,10 +373,6 @@ footer {
   </button>
 </nav>
 
-<footer>
-  SUBSTÂNCIAX © 2026
-</footer>
-
 <script>
 function showPage(id,btn) {
   document.querySelectorAll('.page').forEach(p =>
@@ -417,9 +388,9 @@ function showPage(id,btn) {
   if(btn) {
     btn.classList.add('active');
   } else {
-    const buttons = document.querySelectorAll('nav button');
-    if(id === 'home') buttons[0].classList.add('active');
-    if(id === 'opt') buttons[1].classList.add('active');
+    const ids = ['home','opt','fps','device','settings'];
+    document.querySelectorAll('nav button')[ids.indexOf(id)]
+      .classList.add('active');
   }
 
   window.scrollTo(0,0);
@@ -432,76 +403,59 @@ function optimize() {
   button.disabled = true;
   button.textContent = 'VERIFICANDO...';
 
-  const checks = [
-    'Verificando informações do navegador...',
-    'Consultando recursos disponíveis...',
-    'Preparando recomendações...'
-  ];
+  status.textContent =
+    'Verificando recursos disponíveis...';
 
-  let i = 0;
+  setTimeout(() => {
+    status.textContent =
+      'Verificação concluída! Confira o checklist e prepare seu aparelho. Esta versão web não aplica alterações automáticas no Android.';
 
-  function next() {
-    if(i < checks.length) {
-      status.textContent = checks[i];
-      i++;
-      setTimeout(next,500);
-    } else {
-      status.textContent =
-        'Verificação concluída! Confira o checklist acima para preparar o aparelho. Esta versão web não altera configurações internas do Android.';
-      button.disabled = false;
-      button.textContent = 'VERIFICAR NOVAMENTE';
-    }
-  }
-
-  next();
+    button.disabled = false;
+    button.textContent = 'VERIFICAR NOVAMENTE';
+  },1200);
 }
 
 function chooseGame() {
-  document.getElementById('gameChoice').classList.toggle('show');
+  document.getElementById('gameChoice')
+    .classList.toggle('show');
 }
 
 function launchGame(pkg) {
-  const status = document.getElementById('gameStatus');
+  document.getElementById('gameStatus').textContent =
+    'Tentando abrir o jogo instalado...';
 
-  status.textContent = 'Tentando abrir o jogo instalado...';
-
-  const url =
-    'intent://launch/#Intent;scheme=freefire;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package='
+  const intent =
+    'intent://launch/#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package='
     + pkg + ';end';
 
-  window.location.href = url;
-
-  status.textContent =
-    'Se o jogo não abrir, confira se ele está instalado e tente pelo navegador Chrome.';
+  window.location.href = intent;
 }
 
-function getDeviceInfo() {
+function deviceInfo() {
   const ua = navigator.userAgent;
 
+  document.getElementById('system').textContent =
+    ua.includes('Android') ? 'Android' : 'Não identificado';
+
   document.getElementById('browser').textContent =
-    ua.includes('Chrome') ? 'Chrome' : 'Navegador Android';
+    ua.includes('Chrome') ? 'Chrome' : 'Outro navegador';
 
-  document.getElementById('deviceName').textContent =
-    ua.includes('Android') ? 'Android' : 'Dispositivo não identificado';
+  const cores = navigator.hardwareConcurrency || 'Indisponível';
 
-  document.getElementById('cores').textContent =
-    navigator.hardwareConcurrency || 'Indisponível';
-
-  document.getElementById('deviceCores').textContent =
-    navigator.hardwareConcurrency || 'Indisponível';
+  document.getElementById('cores').textContent = cores;
+  document.getElementById('deviceCores').textContent = cores;
 
   document.getElementById('memory').textContent =
     navigator.deviceMemory
-      ? navigator.deviceMemory + ' GB (estimado)'
+      ? navigator.deviceMemory + ' GB estimados'
       : 'Indisponível';
 
   document.getElementById('screenSize').textContent =
     screen.width + ' x ' + screen.height;
 }
 
-getDeviceInfo();
+deviceInfo();
 </script>
 
 </body>
-    </html>
-    
+</html>
