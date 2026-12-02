@@ -40,8 +40,113 @@ input{accent-color:var(--orange)}
 <section class="page active" id="home">
 <h1>SEU JOGO.<br><em>SEU CONTROLE.</em></h1>
 <p class="lead">Ferramentas e dicas para organizar seu celular antes de jogar.</p>
-<div class="hero"><div class="kicker">SUBSTÂNCIA X / CENTRAL</div><h2>Prepare seu dispositivo.</h2><p>Faça uma checagem rápida e veja recomendações para uma sessão de jogo mais estável.</p><button class="primary" onclick="go('opt')">COMEÇAR OTIMIZAÇÃO →</button></div>
-<div class="section-title">ACESSO RÁPIDO</div>
+
+<div class="sx-optimization">
+
+  <h2>OTIMIZAÇÃO</h2>
+  <p>Prepare seu celular para jogar</p>
+
+  <div class="sx-card">
+    <div class="sx-item">📱 Otimização do celular</div>
+    <div class="sx-item">🎮 Preparação do Free Fire</div>
+    <div class="sx-item">⚡ Modo desempenho</div>
+
+    <button id="sxOptimizeBtn" onclick="sxOptimize()">
+      OTIMIZAR AGORA
+    </button>
+
+    <div id="sxStatus">
+      Aguardando otimização...
+    </div>
+  </div>
+
+  <button onclick="sxChooseGame()" class="sx-play">
+    ABRIR FREE FIRE
+  </button>
+
+  <div id="sxGames"></div>
+</div>
+
+<style>
+.sx-optimization {
+  background:#101010;
+  color:white;
+  padding:20px;
+  border-radius:18px;
+  text-align:center;
+}
+.sx-optimization h2 {
+  color:#e87516;
+}
+.sx-card {
+  background:#1c1c1c;
+  padding:18px;
+  border-radius:15px;
+  margin:20px 0;
+}
+.sx-item {
+  background:#292929;
+  padding:15px;
+  margin:9px 0;
+  border-radius:10px;
+  text-align:left;
+}
+#sxOptimizeBtn,.sx-play {
+  width:100%;
+  padding:16px;
+  border:0;
+  border-radius:12px;
+  background:#e87516;
+  color:white;
+  font-weight:bold;
+  margin-top:12px;
+}
+#sxStatus {
+  color:#ffad65;
+  margin-top:15px;
+  font-size:13px;
+}
+</style>
+
+<script>
+function sxOptimize() {
+  const status = document.getElementById("sxStatus");
+  const btn = document.getElementById("sxOptimizeBtn");
+
+  btn.disabled = true;
+  btn.innerText = "VERIFICANDO...";
+
+  status.innerText =
+    "Verifique espaço livre, economia de bateria e aplicativos em segundo plano. Nenhuma alteração automática foi aplicada.";
+
+  btn.disabled = false;
+  btn.innerText = "VERIFICAR NOVAMENTE";
+}
+
+function sxChooseGame() {
+  document.getElementById("sxGames").innerHTML = `
+    <div class="sx-card">
+      <h3>QUAL JOGO DESEJA ABRIR?</h3>
+      <button class="sx-play"
+        onclick="sxLaunch('com.dts.freefireth')">
+        FREE FIRE
+      </button>
+      <button class="sx-play"
+        onclick="sxLaunch('com.dts.freefiremax')">
+        FREE FIRE MAX
+      </button>
+    </div>`;
+}
+
+function sxLaunch(pkg) {
+  window.location.href =
+    "intent://launch/#Intent;package=" +
+    pkg +
+    ";action=android.intent.action.MAIN;" +
+    "category=android.intent.category.LAUNCHER;end";
+}
+</script>
+  <div class="section-title">ACESSO RÁPIDO</div>
 <div class="grid">
 <div class="tile" onclick="go('opt')"><div class="ico">⚡</div><h3>Otimização</h3><p>Checklist de preparação do celular.</p></div>
 <div class="tile" onclick="go('fps')"><div class="ico">🎮</div><h3>FPS & desempenho</h3><p>Entenda as opções do seu aparelho.</p></div>
